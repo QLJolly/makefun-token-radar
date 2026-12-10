@@ -1,16 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Token Radar: pre-token protocols ranked by implied value, each with a farm plan.">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar — which pre-token protocol to farm next</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
-<noscript><p style="padding:24px;font-family:system-ui,sans-serif">Token Radar needs JavaScript: the board is rendered from data.js, the snapshot's ranked rows, with no network.</p></noscript>
+<header class="top">
+  <div class="brand">
+    <h1>Token Launch Radar</h1>
+    <p class="tagline">Every protocol that records no token yet, ranked by what its launch would be worth — and how to farm it.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the ranking works</h2>
+  <p>Implied value = TVL × 0.25 × a growth factor from the 7-day TVL change (clamped −60% to +120%) × a maturity factor from how long the protocol has run with no token (0.6 for a newcomer, up to 1.0 after three years). The board only ranks protocols that record no token and are not a wrapped, staked or bridged product of a token that already trades. A protocol “records no token” when the snapshot carries no token for it — that is the record, not proof it has none.</p>
+</section>
+
+<section class="spot" id="spot">
+  <h2>Top 5 to farm first</h2>
+  <div class="spot-grid" id="spotGrid"></div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="board" type="button">Pre-token board</button>
+  <button class="tab" data-tab="live" type="button">Already trading</button>
+</nav>
+
+<section class="controls" id="controls">
+  <input id="search" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+  <select id="category" aria-label="Filter by category"></select>
+  <select id="chain" aria-label="Filter by chain"></select>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort board">
+    <option value="value">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7-day growth ↓</option>
+    <option value="age">Longest running ↓</option>
+    <option value="name">Name A–Z</option>
+  </select>
+</section>
+
+<main id="boardWrap">
+  <p class="count" id="count"></p>
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section id="liveWrap" hidden>
+  <p class="count" id="liveCount"></p>
+  <p class="note">These protocols already record a token that trades. They are set aside here so the board stays a list of launches still to come — compare their market caps with the board’s implied values.</p>
+  <table class="board" id="liveTable">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Token</th><th>Category</th>
+        <th class="num">TVL</th><th class="num">Market cap</th>
+      </tr>
+    </thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<section id="detail" hidden>
+  <button class="back" id="backBtn" type="button">← Back to the board</button>
+  <div id="detailBody"></div>
+</section>
+
+<footer>
+  <p>Snapshot: DefiLlama protocols at or above $5,000,000 TVL, as of <span id="asOf"></span>. Implied values are this radar’s own claim, never a promise. Nothing on this page reaches the network: it renders from the snapshot alone.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
